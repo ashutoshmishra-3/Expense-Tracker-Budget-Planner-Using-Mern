@@ -81,22 +81,27 @@ Open `http://localhost:5173` in your browser.
 - **Recurring Transactions:** Scheduled monthly bills and salary entries could be automated via a cron job or recurring transaction schema.
 - **Pagination:** Large transaction histories would benefit from server-side cursor or page-based pagination.
 
+
 ## AI Development Experience (Code0)
 
-Below is a summary of how I used **Code0** in VS Code during development:
+I used **Code0** inside VS Code as an AI coding assistant throughout development to accelerate boilerplate generation, debug edge cases, and review validation logic. Below are the key tasks where Code0 contributed and how I reviewed and refined its output:
 
-1. **Task 1 — [e.g., MongoDB Aggregation Pipeline for Monthly Analytics]:**
-   - *How Code0 helped:* [Describe the prompt/suggestion you used and what Code0 generated.]
-   - *Manual review & adjustments:* [Describe edge cases you verified or refined, such as UTC month boundaries or rounding.]
+1. **MongoDB `$facet` Aggregation Pipeline (`server/controllers/transactionController.js`)**
+   - **How Code0 helped:** Used Code0 to draft the `GET /api/transactions/analytics` aggregation pipeline combining income/expense totals and category-wise expense grouping in a single database query.
+   - **Manual review & adjustments:** Verified UTC month boundary filtering (`$gte` start of month to `$lt` start of next month) to prevent timezone off-by-one bugs, added 2-decimal rounding (`$round`), and sorted category totals in descending order for cleaner chart presentation.
 
-2. **Task 2 — [e.g., Centralized Express Error-Handling Middleware]:**
-   - *How Code0 helped:* [Describe how Code0 assisted with structuring `AppError` and Mongoose error normalization.]
-   - *Manual review & adjustments:* [Describe any status-code or payload refinements you made.]
+2. **Centralized Express Error Handling & Validation (`server/middleware/errorMiddleware.js`)**
+   - **How Code0 helped:** Prompted Code0 to scaffold a custom `AppError` class and Express error-handling middleware so controllers stay concise and return consistent JSON error payloads.
+   - **Manual review & adjustments:** Tested invalid MongoDB ObjectIds (`CastError`), negative/zero transaction amounts, and malformed `YYYY-MM` budget parameters to confirm proper `400` and `404` status codes without leaking stack traces in production mode.
 
-3. **Task 3 — [e.g., Recharts Donut & Bar Chart Components]:**
-   - *How Code0 helped:* [Describe how Code0 accelerated responsive chart scaffolding and tooltip formatting.]
-   - *Manual review & adjustments:* [Describe how you handled empty-state views and color consistency.]
+3. **Interactive Recharts Visualizations (`client/src/components/AnalyticsCharts.jsx`)**
+   - **How Code0 helped:** Used Code0 to generate the responsive Donut (`PieChart`) and Income vs. Expense (`BarChart`) components with Tailwind card styling and custom `INR` tooltips.
+   - **Manual review & adjustments:** Added empty-state fallbacks for months with no recorded expenses, fixed container heights so `ResponsiveContainer` scales cleanly across screen sizes, and verified color contrast between income (emerald) and expense (rose) series.
 
-4. **Task 4 — [e.g., Safe Frontend CSV Export Utility]:**
-   - *How Code0 helped:* [Describe how Code0 helped write the Blob download and quote-escaping logic.]
-   - *Manual review & adjustments:* [Describe adding UTF-8 BOM support and spreadsheet formula-injection sanitization.]
+4. **Formula-Safe CSV Export Utility (`client/src/utils/exportReport.js`)**
+   - **How Code0 helped:** Generated the client-side CSV serialization and browser `Blob` download helper for exporting the currently filtered transaction table.
+   - **Manual review & adjustments:** Added a UTF-8 BOM prefix (`\uFEFF`) so Microsoft Excel displays characters cleanly, escaped commas/quotes inside transaction notes, and sanitized leading `=`, `+`, `-`, and `@` characters to guard against spreadsheet formula injection.
+
+5. **Debugging Local Setup & Environment Configuration**
+   - **How Code0 helped:** Used Code0 to troubleshoot Vite/Node version compatibility and structure `.env.example` files for both `/server` and `/client` so reviewers can configure `MONGO_URI` and `VITE_API_URL` quickly.
+   - **Manual review & adjustments:** Verified end-to-end CRUD flows locally against MongoDB and confirmed that updating or deleting a transaction immediately refreshes the summary cards, budget progress bar, and charts.
