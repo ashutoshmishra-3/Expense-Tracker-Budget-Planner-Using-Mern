@@ -68,7 +68,6 @@ Open `http://localhost:5173` in your browser.
 
 ## Screenshots
 
-> Add screenshots of the running application before submitting.
 
 - **Dashboard Overview:** <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/fc747d86-d5bf-47f1-a228-20bb4a1b8786" />
 
