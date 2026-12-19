@@ -70,9 +70,11 @@ Open `http://localhost:5173` in your browser.
 
 > Add screenshots of the running application before submitting.
 
-- **Dashboard Overview:** `![Dashboard Overview](./docs/screenshots/dashboard.png)`
-- **Charts & Analytics:** `![Analytics Charts](./docs/screenshots/analytics.png)`
-- **Budget Warning State:** `![Budget Alert](./docs/screenshots/budget-alert.png)`
+- **Dashboard Overview:** <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/fc747d86-d5bf-47f1-a228-20bb4a1b8786" />
+
+- **Budget Warning State Or Charts & Analytics:** <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/4a3bc0a6-bfb6-426b-a96b-7cd834837112" />
+
+- **Transactions:** <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/662bfe83-524a-4258-822f-0d5a160788d0" />
 
 ## Known Limitations & Future Improvements
 
